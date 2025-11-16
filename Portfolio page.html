@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harsha Abeysekara – Graphic & Motion Designer</title>
+  <meta name="description" content="Portfolio of Harsha Abeysekara – graphic designer, packaging designer, and motion graphics artist." />
+  <meta property="og:title" content="Harsha Abeysekara – Portfolio" />
+  <meta property="og:description" content="Packaging design, branding, and motion graphics portfolio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.jpg" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0c0f;
+      --card: #13151a;
+      --text: #e8eaf0;
+      --muted:#a5adba;
+      --brand:#6ea8fe;
+      --brand-2:#a07bff;
+      --border:#22252d;
+      --max: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f8fb; --card:#ffffff; --text:#0e1014; --muted:#5c6678; --border:#e9ecf2;
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .wrap{max-width:var(--max); margin-inline:auto; padding:0 20px}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:color-mix(in oklab, var(--bg) 86%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; height:64px;
+    }
+    .brand{font-weight:800; letter-spacing:.2px}
+    .brand span{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0}
+    .nav a{color:var(--text); opacity:.85}
+    .nav a:hover{opacity:1}
+    .burger{display:none; background:none; border:0; font-size:28px; color:var(--text)}
+    @media (max-width:760px){
+      .nav ul{display:none}
+      .burger{display:block}
+      .nav.open ul{
+        position:absolute; left:0; right:0; top:64px; padding:12px 20px 20px;
+        background:var(--card); border-bottom:1px solid var(--border);
+        display:grid; gap:8px;
+      }
+    }
+
+    section{padding:72px 0}
+
+    .hero{
+      display:grid; grid-template-columns:1.35fr .9fr; gap:32px; align-items:center;
+      padding-top:48px;
+    }
+    @media (max-width:960px){ .hero{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .hero .intro{padding:28px}
+    h1{font-size:clamp(28px,4vw,44px); line-height:1.1; margin:0 0 12px}
+    h2{margin:0 0 18px; font-size:1.4rem}
+    .kicker{
+      font-weight:600; color:var(--muted);
+      text-transform:uppercase; letter-spacing:.12em; font-size:.8rem;
+      margin-bottom:8px;
+    }
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 16px; border-radius:12px; border:1px solid var(--border);
+      background:linear-gradient(180deg, color-mix(in oklab, var(--card), #000 4%), var(--card));
+      color:var(--text); font-weight:600; cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      color:#fff; border-color:transparent;
+    }
+    .meta{display:flex; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.95rem; margin-top:14px}
+
+    .pfp{aspect-ratio:1/1; border-radius:16px; overflow:hidden}
+    .pfp img{width:100%; height:100%; object-fit:cover}
+
+    .grid{display:grid; gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:960px){
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+    }
+    /* Form messages */
+.form-status {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: none;
+}
+
+.form-status.success {
+  background: rgba(0, 200, 120, 0.15);
+  color: #1fff8b;
+  border: 1px solid rgba(0, 200, 120, 0.35);
+}
+
+.form-status.error {
+  background: rgba(255, 60, 60, 0.15);
+  color: #ff6161;
+  border: 1px solid rgba(255, 60, 60, 0.35);
+}
+
+/* Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* WHATSAPP FLOAT BUTTON */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+}
+
+.whatsapp-float a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  font-size: 26px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float a:hover {
+  transform: translateY(-3px);
+}
+
+
+    .skill{padding:18px 20px}
+    .skill h3{margin:0 0 6px; font-size:1rem}
+    .proj{display:grid; overflow:hidden}
+    .proj img{border-bottom:1px solid var(--border)}
+    .proj .content{padding:18px}
+    .tag{
+      display:inline-block; font-size:.8rem; padding:4px 8px;
+      border:1px solid var(--border); border-radius:999px; color:var(--muted);
+    }
+    .proj .links{display:flex; gap:10px; margin-top:8px}
+
+    .timeline{display:grid; gap:14px}
+    .job{padding:18px 20px}
+    .job h3{margin:0}
+    .job .where{color:var(--muted); font-weight:600}
+    .job .when{color:var(--muted); font-size:.95rem}
+
+    form{display:grid; gap:12px}
+    input, textarea{
+      width:100%; padding:12px 14px;
+      border-radius:12px; border:1px solid var(--border);
+      background:var(--card); color:var(--text)
+    }
+    textarea{min-height:140px; resize:vertical}
+    footer{padding:28px 0 60px; color:var(--muted); text-align:center}
+
+    /* VIDEO BANNER / SHOWREEL */
+    .video-banner-wrap{
+      display:flex; justify-content:center; margin:30px 0 10px;
+    }
+    .video-banner{
+      position:relative;
+      width:100%; max-width:1100px;
+      aspect-ratio:16 / 9;
+      overflow:hidden;
+      border-radius:18px;
+      box-shadow:0 18px 45px rgba(0,0,0,0.45);
+      border:1px solid var(--border);
+    }
+    .video-banner iframe{
+      position:absolute; inset:0;
+      width:100%; height:100%; border:0;
+    }
+
+    /* PACKAGING SLIDER */
+    #packaging h2{margin:0 0 10px}
+    #packaging p{margin:0 0 18px}
+
+    .slider{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      background:var(--card);
+      box-shadow:var(--shadow);
+    }
+    .slider::before{
+      content:"";
+      display:block;
+      padding-bottom:56.25%; /* 16:9 aspect */
+    }
+    .slides{
+      position:absolute;
+      inset:0;
+    }
+    .slide{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      transition:opacity .6s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .slide.is-active{opacity:1}
+    .slide img{
+      width:100%; height:100%;
+      object-fit:cover;
+    }
+    .slider-btn{
+      position:absolute;
+      top:50%; transform:translateY(-50%);
+      border:0; border-radius:999px;
+      background:rgba(0,0,0,.45);
+      color:#fff; width:36px; height:36px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:22px;
+    }
+    .slider-btn.prev{left:12px}
+    .slider-btn.next{right:12px}
+    .slider-dots{
+      position:absolute;
+      bottom:12px; left:50%;
+      transform:translateX(-50%);
+      display:flex; gap:8px;
+    }
+    .slider-dots .dot{
+      width:9px; height:9px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.8);
+      background:transparent; padding:0; cursor:pointer;
+    }
+    .slider-dots .dot.is-active{background:#fff}
+    @media(max-width:600px){
+      .slider-btn{display:none}
+    }
+    /* HUMMIE INC CASE STUDY */
+.hummie-case{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr);
+  gap:28px;
+  padding:24px 24px 26px;
+  align-items:center;
+}
+
+.hummie-logo{
+  max-width:190px;
+  height:auto;
+  margin-bottom:16px;
+}
+
+.hummie-info h2{
+  margin:0 0 8px;
+}
+
+.hummie-meta{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 20px;
+  margin:18px 0 0;
+  padding:0;
+}
+
+.hummie-meta div{
+  margin:0;
+}
+
+.hummie-meta dt{
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  margin:0 0 2px;
+}
+
+.hummie-meta dd{
+  margin:0;
+}
+
+.hummie-video .video-banner{
+  max-width:none;
+  box-shadow:0 18px 45px rgba(0,0,0,.55);
+}
+
+.hummie-video-el{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:18px;
+}
+
+.hummie-caption{
+  margin-top:10px;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+@media(max-width:900px){
+  .hummie-case{
+    grid-template-columns:1fr;
+  }
+}
+
+
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto; animation:none; transition:none}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Harsha Abeysekara",
+    "jobTitle":"Graphic & Motion Designer",
+    "url":"https://your-domain.com"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav" id="nav">
+      <a class="brand" href="#top" aria-label="Home"><span>HARSHA</span> A.</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#showreel">Showreel</a></li>
+          <li><a href="#packaging">Packaging</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="btn" id="modeBtn" type="button" aria-label="Toggle dark mode">🌓</button></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card intro">
+        <p class="kicker">Graphic Design · Packaging · Motion</p>
+        <h1>Hi, I’m Harsha Abeysekara. I design brand identities, packaging, and cinematic motion graphics.</h1>
+        <p>I specialize in packaging visuals, brand systems, and motion design — including map-based
+           animations and geo-storytelling — crafted with clean aesthetics and strong visual hierarchy.</p>
+        <div class="actions">
+          <a class="btn primary" href="#packaging">View Packaging Work</a>
+          <a class="btn" href="#showreel">Watch Showreel</a>
+          <a class="btn" href="Harsha_Abeysekara_CV.pdf">Download CV</a>
+        </div>
+        <div class="meta">
+          <span>Based in Turku, Finland</span> 
+        </div>
+      </div>
+      <div class="card pfp">
+        <!-- Replace with your portrait -->
+        <img src="portrait.jpg" alt="Portrait of Harsha Abeysekara" />
+      </div>
+    </section>
+
+    <!-- VIDEO BANNER / SHOWREEL -->
+    <section id="showreel">
+      <h2>Motion & Map Animation Showreel</h2>
+      <p style="color:var(--muted); max-width:650px; margin-top:4px;">
+        Short selection of motion graphics, animated maps, and packaging reveals. Video hosted on YouTube for smooth playback.
+      </p>
+      <div class="video-banner-wrap">
+        <div class="video-banner">
+          <iframe
+            src="https://www.youtube.com/embed/TfGRZKIhApM?autoplay=1&mute=1&loop=1&playlist=TfGRZKIhApM"
+            title="Harsha Abeysekara – Motion Graphics & Map Animation Showreel"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGING DESIGN SLIDESHOW -->
+    <section id="packaging">
+      <h2>Packaging Design Showcase</h2>
+      <p style="color:var(--muted); max-width:650px;">
+        A series of product packaging mockups created for international brands – focusing on shelf impact,
+        readability, and strong colour storytelling.
+      </p>
+
+      <div class="slider" aria-label="Packaging design slideshow">
+        <div class="slides">
+          <!-- Update src paths to your actual filenames -->
+          <figure class="slide is-active">
+            <img src="images/mockup-flenware.jpg" alt="Flenware Stand &amp; Go cylindrical packaging on soft white background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-poopix.jpg" alt="Poopix dog waste bags box on dark gradient background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-earplugs.jpg" alt="Origin earplugs packaging on light grey surface">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-crimen-paga.jpg" alt="Crimen Paga black divider box on dark background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-batana-bottles.jpg" alt="Batana Olie dropper bottles on dark studio background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-batana-boxes.jpg" alt="Batana Olie tall boxes on dark studio background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-shout.jpg" alt="SHOUT! Active Talkback System packaging on white background">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-cutmore.jpg" alt="Cutmore knife sharpener packaging">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-prox.jpg" alt="Pro X Supplements Hydra X Hybrid Powder boxes">
+          </figure>
+          <figure class="slide">
+            <img src="images/mockup-royal.jpg" alt="Royala face paint kit box on dark background">
+          </figure>
+        </div>
+
+        <button class="slider-btn prev" type="button" aria-label="Previous project">‹</button>
+        <button class="slider-btn next" type="button" aria-label="Next project">›</button>
+
+        <div class="slider-dots" aria-hidden="true">
+          <button class="dot is-active" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+          <button class="dot" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER PROJECTS (can be map animation, branding, etc.) -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid cols-2">
+        <article class="card proj">
+          <img src="images/project-map-animation.jpg" alt="Map animation project screenshot">
+          <div class="content">
+            <h3>GeoChron – Animated Story Maps</h3>
+            <p>Series of geopolitical and history explainers built with After Effects and GeoLayers,
+               focusing on clean motion and clear storytelling.</p>
+            <div class="links">
+              <a class="tag" href="#">Case Study</a>
+              <a class="tag" href="#">Watch</a>
+            </div>
+          </div>
+        </article>
+        <article class="card proj">
+          <img src="images/project-branding.jpg" alt="Brand identity mockup on stationery">
+          <div class="content">
+            <h3>Brand Identity & Visual Systems</h3>
+            <p>Logo, typography, and colour systems developed for small businesses and product lines,
+               applied across packaging and digital assets.</p>
+            <div class="links">
+              <a class="tag" href="#">Case Study</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- HUMMIE INC CASE STUDY -->
+<section id="hummie">
+  <div class="card hummie-case">
+    <div class="hummie-info">
+      <img
+        src="images/hummie-logo.png"
+        alt="Hummie Inc logo"
+        class="hummie-logo"
+      />
+
+      <h2>Hummie Inc. – Logo Animation</h2>
+      <p>
+        Logo animation created for Hummie Inc. to be used as a branded outro
+        for videos and digital content. The animation focuses on a smooth reveal,
+        clean motion timing, and a modern tech-friendly feel that fits the brand’s
+        hummingbird symbol.
+      </p>
+
+      <dl class="hummie-meta">
+        <div>
+          <dt>Client</dt>
+          <dd>Hummie Inc.</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>Content Creator &amp; Motion Designer</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>May 2024 – May 2025</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Adobe After Effects, Illustrator</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hummie-video">
+      <div class="video-banner">
+        <video
+          class="hummie-video-el"
+          controls
+          autoplay
+          muted
+          loop
+        >
+          <source src="videos/hummie-logo-animation.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="hummie-caption">
+        Logo outro animation for Hummie Inc. – designed and animated by Harsha Abeysekara.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- EXPERIENCE -->
+   <section id="experience">
+
+  <!-- HUMMIE INC -->
+  <div class="card job">
+    <h3>Content Creator <span class="where">– Hummie Inc.</span></h3>
+    <div class="when">May 2024 – May 2025 · Finland</div>
+    <p>
+      Produced high-quality promotional content, product showcase videos, and digital assets for Hummie Inc.
+      Work included studio-style product visuals, packaging presentations, reels, motion graphics content,
+      and branded short-form ads for social platforms. Collaborated closely with the creative and marketing 
+      teams to deliver clean, visually consistent media that strengthened brand identity and audience engagement.
+    </p>
+  </div>
+
+  <!-- FREELANCE -->
+  <div class="card job">
+    <h3>Freelance Graphic & Motion Designer <span class="where">– Self-Employed</span></h3>
+    <div class="when">2014 – Present · Remote </div>
+    <p>
+      Packaging design, branding, and motion graphics for international clients – focusing on 
+      product mockups, e-commerce visuals, animated explainers, and geo-storytelling map animations.
+    </p>
+  </div>
+
+  <!-- HEMAS PHARMA -->
+  <div class="card job">
+    <h3>Pharmaceutical Marketing Product Specialist <span class="where">– Hemas Pharmaceuticals</span></h3>
+    <div class="when">2016 – 2025 · Sri Lanka</div>
+    <p>
+      Managed Allergan eye-care product portfolio by presenting clinical information to ophthalmologists 
+      and HCPs across Sri Lanka. Developed strong communication and marketing skills while maintaining 
+      product positioning and relationship management.
+    </p>
+  </div>
+
+</div>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+  <h2>Contact</h2>
+
+  <div class="card" style="padding:22px">
+    <form
+      id="contactForm"
+      method="POST"
+      action="https://formspree.io/f/xvgdwbea"
+    >
+      <label>
+        <span class="kicker" style="display:block;margin-bottom:6px">Your Name</span>
+        <input name="name" required autocomplete="name" />
+      </label>
+
+      <label>
+        <span class="kicker" style="display:block;margin-bottom:6px">Your Email</span>
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+
+      <label>
+        <span class="kicker" style="display:block;margin-bottom:6px">Project Details</span>
+        <textarea
+          name="message"
+          required
+          placeholder="Tell me about your design or motion project…"
+        ></textarea>
+      </label>
+
+      <!-- success + error messages -->
+      <div id="formStatus" class="form-status"></div>
+
+      <button class="btn primary" type="submit">
+        <span id="submitText">Send Message</span>
+        <span id="spinner" class="spinner" style="display:none;"></span>
+      </button>
+
+    </form>
+
+    <p style="margin-top:14px;color:var(--muted);font-size:.9rem;">
+      Or email me directly at
+      <a href="mailto:your@email.com">your@email.com</a>.
+    </p>
+  </div>
+  <div class="whatsapp-float">
+  <a
+    href="https://wa.me/358413659379?text=Hi%20Harsha,%20I'd%20like%20to%20discuss%20a%20project."
+    target="_blank"
+    aria-label="Chat on WhatsApp"
+  >
+    💬
+  </a>
+</div>
+
+</section>
+
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> Harsha Abeysekara · <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const nav = document.querySelector('.nav');
+    const burger = document.getElementById('burger');
+    burger?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    // Dark mode toggle
+    const modeBtn = document.getElementById('modeBtn');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyMode = (dark) => document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    applyMode(mq.matches);
+    mq.addEventListener('change', e => applyMode(e.matches));
+    modeBtn?.addEventListener('click', () => {
+      const current = getComputedStyle(document.documentElement).colorScheme;
+      applyMode(current === 'light');
+    });
+
+    // PACKAGING SLIDER LOGIC
+    const slider = document.querySelector('#packaging .slider');
+    if (slider) {
+      const slides = Array.from(slider.querySelectorAll('.slide'));
+      const dots   = Array.from(slider.querySelectorAll('.dot'));
+      const prevBtn = slider.querySelector('.prev');
+      const nextBtn = slider.querySelector('.next');
+
+      let index = 0;
+
+      const showSlide = (i) => {
+        slides[index].classList.remove('is-active');
+        dots[index].classList.remove('is-active');
+        index = (i + slides.length) % slides.length;
+        slides[index].classList.add('is-active');
+        dots[index].classList.add('is-active');
+      };
+
+      nextBtn?.addEventListener('click', () => showSlide(index + 1));
+      prevBtn?.addEventListener('click', () => showSlide(index - 1));
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => showSlide(i));
+      });
+
+      // Auto-play
+      let timer = setInterval(() => showSlide(index + 1), 4500);
+
+      // Pause on hover / focus
+      ['mouseenter', 'focusin'].forEach(ev => {
+        slider.addEventListener(ev, () => clearInterval(timer));
+      });
+      ['mouseleave', 'focusout'].forEach(ev => {
+        slider.addEventListener(ev, () => {
+          clearInterval(timer);
+          timer = setInterval(() => showSlide(index + 1), 4500);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
